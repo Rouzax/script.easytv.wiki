@@ -1,0 +1,323 @@
+# Settings Reference
+
+Complete reference for all EasyTV settings. Open settings via **Add-ons → EasyTV → Configure** (or highlight EasyTV and press `C`).
+
+> **Note:** Some settings only appear when relevant. For example, movie settings are hidden when "Playlist content" is set to "TV episodes only".
+
+---
+
+## Settings Categories
+
+EasyTV organizes settings into six categories:
+
+| Category | Purpose |
+|----------|---------|
+| **[EasyTV](#easytv-main)** | Launch behavior |
+| **[Shows](#shows)** | Which shows and episodes to include |
+| **[Browse Mode](#browse-mode)** | Episode list appearance and behavior |
+| **[Random Playlist](#random-playlist)** | Shuffled playlist configuration |
+| **[Playback](#playback)** | What happens during/after watching |
+| **[Advanced](#advanced)** | Technical settings and tools |
+
+---
+
+## EasyTV (Main)
+
+*The fundamental choice: what happens when you launch EasyTV.*
+
+### On Launch
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **When I open EasyTV** | Show episode list / Play random playlist / Ask me | Ask me | Choose what happens when you launch EasyTV |
+
+**Options explained:**
+
+| Option | Behavior |
+|--------|----------|
+| **Show episode list** | Opens [Browse Mode](Browse-Mode) immediately |
+| **Play random playlist** | Starts playing a [Random Playlist](Random-Playlist-Mode) immediately |
+| **Ask me** | Shows a dialog: "Show me" (browse) or "Surprise me" (random) |
+
+---
+
+## Shows
+
+*Control which TV shows and episodes EasyTV uses. These settings apply to **both** Browse Mode and Random Playlist.*
+
+### Show Filter
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Use only selected shows** | On / Off | Off | Limit EasyTV to specific shows instead of entire library |
+| **Selection method** | Pick shows manually / Use a smart playlist | Pick shows manually | How to choose which shows to include |
+| **Select shows...** | (button) | — | Opens dialog to manually pick shows |
+| **Smart playlist** | Ask each time / Use default | Ask each time | Whether to prompt for playlist or use a saved one |
+| **Choose playlist file...** | (button) | — | Select a Kodi smart playlist (.xsp) file |
+
+**Visibility rules:**
+- "Selection method" only appears when "Use only selected shows" is On
+- "Select shows..." only appears when method is "Pick shows manually"
+- "Smart playlist" and "Choose playlist file..." only appear when method is "Use a smart playlist"
+
+### Episode Duration
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Enable duration filter** | On / Off | Off | Filter shows by typical episode length |
+| **Minimum episode length** | 0-120 minutes (slider) | 0 | Only include shows with episodes at least this long |
+| **Maximum episode length** | 0-120 minutes (slider) | 0 | Only include shows with episodes no longer than this |
+
+**How duration is calculated:**
+- EasyTV samples episodes from each show
+- Calculates the median duration (robust to outliers like double-length finales)
+- Uses stream metadata from video files
+- Shows without duration data are excluded when filter is active
+
+**Setting values:**
+- **0** = No limit (disabled)
+- Both at 0 = Filter disabled (all shows included)
+
+> ⚠️ If minimum > maximum, EasyTV shows a warning and disables the filter.
+
+### Random Episode Order
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Select shows for random order...** | (button) | — | Choose shows that don't require sequential viewing |
+
+Opens a selection dialog. Shows marked here will:
+- Pick any random unwatched episode instead of the "next" one
+- Work differently in "Both" episode selection mode
+
+See [Random-Order Shows](Random-Order-Shows) for full details.
+
+### Episode Options
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Include series premieres** | On / Off | On | Include S01E01 episodes from shows you haven't started |
+| **Include season premieres** | On / Off | On | Include SxxE01 episodes (first episode of each season) |
+
+**Series premieres:** When Off, only shows you've already begun watching appear.
+
+**Season premieres:** When Off, shows only appear when you're mid-season. Useful if you prefer to continue seasons from where you left off rather than restarting at episode 1.
+
+---
+
+## Browse Mode
+
+*Settings for "Show episode list" mode. These apply when browsing your next episodes.*
+
+### Appearance
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **View style** | Standard / Posters / Big Screen | Standard | Visual layout for the episode list |
+| **Return to EasyTV after playback** | On / Off | On | Come back to episode list after watching |
+| **Hide random-order shows** | On / Off | Off | Don't show random-order shows in the list |
+
+**View styles:**
+
+| Style | Description |
+|-------|-------------|
+| **Standard** | Detailed list with episode info |
+| **Posters** | Visual grid with show artwork |
+| **Big Screen** | Large artwork for 10-foot viewing |
+
+### Sorting
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Sort by** | Show Name / Last Watched / # Unwatched Episodes / # Watched Episodes / Season | Last Watched | How to order shows in the list |
+| **Reverse sort order** | On / Off | Off | Flip the sort direction |
+
+**Sort methods:**
+
+| Method | Default Order | Reversed |
+|--------|---------------|----------|
+| **Show Name** | A → Z | Z → A |
+| **Last Watched** | Most recent first | Oldest first |
+| **# Unwatched** | Most unwatched first | Fewest first |
+| **# Watched** | Most watched first | Fewest first |
+| **Season** | Highest season first | Lowest first |
+
+### Performance
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Limit shows displayed** | On / Off | Off | Cap the number of shows in the list |
+| **Maximum shows** | 1-30 (slider) | 10 | How many shows when limited |
+
+Enable these on low-power devices (Raspberry Pi, older Fire TV) for better responsiveness.
+
+---
+
+## Random Playlist
+
+*Settings for "Play random playlist" mode. These apply when creating shuffled playlists.*
+
+### Basics
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Playlist content** | TV episodes only / TV and movies / Movies only | TV episodes only | What to include in the playlist |
+| **Playlist length** | 1-50 (slider) | 5 | Number of items in the playlist |
+| **Allow multiple episodes of same TV Show** | On / Off | Off | Let the same show appear multiple times |
+
+**Visibility:** "Allow multiple episodes" is hidden when content is "Movies only".
+
+### Content Options
+
+Settings that depend on your **Playlist content** selection:
+
+#### TV Episode Settings
+
+*Visible when TV episodes are included*
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Episode selection** | Unwatched only / Watched only / Both | Unwatched only | Which episodes to include |
+| **Unwatched episode chance** | 0-100% (slider) | 50% | In "Both" mode, how often to pick unwatched |
+| **Start playlist with unfinished episodes** | On / Off | On | Prioritize partially watched episodes |
+| **Seek to resume point for episodes** | On / Off | On | Auto-skip to where you left off |
+
+#### Movie Settings
+
+*Visible when movies are included*
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Movie selection** | Unwatched only / Watched only / Both | Unwatched only | Which movies to include |
+| **Start playlist with unfinished movies** | On / Off | On | Prioritize partially watched movies |
+| **Seek to resume point for movies** | On / Off | On | Auto-skip to where you left off |
+| **Start watched movies at random point** | On / Off | Off | Start 5-75% through watched movies |
+| **Filter movies by playlist...** | (button) | All movies | Limit movies using a smart playlist |
+
+#### Mixed Content Settings
+
+*Visible when "TV and movies" is selected*
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Movie ratio** | 0.0-1.0 (slider) | 1.0 | Balance between movies and TV episodes |
+
+**Movie ratio values:**
+- **0.0** = No movies (effectively TV only)
+- **0.5** = Movies appear half as often as TV
+- **1.0** = Equal chance of movie or TV episode
+
+### Notifications
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Show info when playing** | On / Off | On | Display notification when each item starts |
+
+### Playlist Continuation
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Prompt to continue playlist** | On / Off | Off | Ask to generate another playlist when finished |
+| **Countdown duration** | 0-60 seconds (slider) | 20 | Seconds before prompt auto-dismisses |
+
+**Countdown values:**
+- **0** = Wait indefinitely (no auto-dismiss)
+- **1-60** = Auto-dismiss after this many seconds
+
+Default action when countdown expires: Stop (don't generate).
+
+---
+
+## Playback
+
+*These settings work for **all TV shows in Kodi**, not just EasyTV playback.*
+
+### Next Episode Prompt
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Ask to watch next episode** | On / Off | Off | Show prompt after an episode ends |
+| **Prompt timeout (seconds)** | 0-60 (slider) | 5 | How long the prompt stays on screen |
+| **If prompt times out** | Don't play / Play next episode | Don't play | Default action when timeout expires |
+| **Also prompt during random playlists** | On / Off | Off | Show prompt even during EasyTV playlists |
+
+**Timeout values:**
+- **0-59** = Auto-act after this many seconds
+- **60** = Wait indefinitely
+
+### Warnings
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Warn about earlier unwatched episodes** | On / Off | On | Alert if skipping an unwatched episode |
+
+When enabled, if you're about to play S02E05 but S02E03 is unwatched, EasyTV asks if you want to watch the earlier episode instead.
+
+---
+
+## Advanced
+
+*Technical settings and utilities.*
+
+### Background Service
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Show notification when ready** | On / Off | On | Notify when library scan completes on startup |
+| **Auto-create 'Next Episodes' playlists** | On / Off | Off | Maintain smart playlists for other addons |
+
+**Auto-created playlists:** When enabled, EasyTV maintains three `.xsp` files:
+- EasyTV - All Shows
+- EasyTV - Continue Watching
+- EasyTV - Start Fresh
+
+See [Advanced Features](Advanced-Features#auto-created-smart-playlists) for details.
+
+### Debugging
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Enable debug logging** | On / Off | Off | Write detailed diagnostics to a separate log file |
+
+Log location: `special://profile/addon_data/script.easytv/logs/easytv.log`
+
+See [Troubleshooting](Troubleshooting-and-FAQ#debug-logging) for log file paths.
+
+### Tools
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Create EasyTV copy...** | (button) | — | Create a clone with separate settings |
+| **Export episodes to folder...** | (button) | — | Copy next episodes for offline viewing |
+
+See [Advanced Features](Advanced-Features) for details on these tools.
+
+---
+
+## Settings Dependencies Summary
+
+Some settings only appear based on other settings:
+
+| Setting | Appears When |
+|---------|--------------|
+| Selection method options | "Use only selected shows" is On |
+| Episode selection, TV partial settings | Playlist content includes TV |
+| Movie selection, movie partial settings | Playlist content includes movies |
+| Movie ratio | Playlist content is "TV and movies" |
+| Unwatched episode chance | Episode selection is "Both" |
+| Start watched movies at random point | Movie selection includes watched |
+| Allow multiple episodes | Playlist content is not "Movies only" |
+| Countdown duration | "Prompt to continue playlist" is On |
+| Prompt timeout, default action | "Ask to watch next episode" is On |
+| Maximum shows | "Limit shows displayed" is On |
+| Duration min/max | "Enable duration filter" is On |
+
+---
+
+## Related Pages
+
+- **[Browse Mode](Browse-Mode)** — How browse settings work in practice
+- **[Random Playlist Mode](Random-Playlist-Mode)** — How playlist settings work in practice
+- **[Smart Playlist Integration](Smart-Playlist-Integration)** — Using smart playlists for filtering
+- **[Advanced Features](Advanced-Features)** — Clone and exporter details
+- **[Troubleshooting](Troubleshooting-and-FAQ)** — Debug logging explained
