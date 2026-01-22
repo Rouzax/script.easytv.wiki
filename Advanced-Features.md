@@ -134,7 +134,7 @@ Copy your "next episode" files to another location — perfect for offline viewi
 
 ## Auto-Created Smart Playlists
 
-EasyTV can automatically maintain three smart playlists for use by other addons or skin widgets.
+EasyTV can automatically maintain five smart playlists for use by other addons or skin widgets.
 
 ### Enabling Auto-Playlists
 
@@ -148,6 +148,8 @@ EasyTV can automatically maintain three smart playlists for use by other addons 
 | **All Shows** | `EasyTV - All Shows.xsp` | Every show with an on-deck episode |
 | **Continue Watching** | `EasyTV - Continue Watching.xsp` | Shows mid-season (episode 2+) |
 | **Start Fresh** | `EasyTV - Start Fresh.xsp` | Shows at season start (episode 1) |
+| **Show Premieres** | `EasyTV - Show Premieres.xsp` | Shows at S01E01 (brand new shows) |
+| **Season Premieres** | `EasyTV - Season Premieres.xsp` | Shows at S02E01+ (new season of existing show) |
 
 ### Location
 
@@ -158,42 +160,46 @@ special://profile/playlists/video/
 
 ### How Categorization Works
 
-Shows are categorized by their **next episode number**:
+Shows are categorized by their **next episode**:
 
-| Next Episode | Category |
-|--------------|----------|
-| S01E01, S02E01, S03E01... | Start Fresh |
-| S01E02, S01E03, S02E05... | Continue Watching |
+| Next Episode | Playlists |
+|--------------|-----------|
+| S01E01 | All Shows, Start Fresh, **Show Premieres** |
+| S02E01, S03E01... | All Shows, Start Fresh, **Season Premieres** |
+| S01E02, S01E03, S02E05... | All Shows, **Continue Watching** |
 
-```
-Episode 1 of any season  →  "Start Fresh"
-Episode 2, 3, 4, ...     →  "Continue Watching"
-```
+The premiere playlists help you find:
+- **Show Premieres** — Brand new shows you haven't started yet
+- **Season Premieres** — New seasons of shows you've already watched
 
 ### Automatic Updates
 
 As you watch, shows move between playlists:
 
 ```
-You're at S01E01 → Show is in "Start Fresh"
+You're at S01E01 → All Shows + Start Fresh + Show Premieres
         ↓ (watch S01E01)
-You're at S01E02 → Show moves to "Continue Watching"
+You're at S01E02 → All Shows + Continue Watching
         ↓ (watch all of season 1)
-You're at S02E01 → Show moves back to "Start Fresh"
+You're at S02E01 → All Shows + Start Fresh + Season Premieres
+        ↓ (watch S02E01)
+You're at S02E02 → All Shows + Continue Watching
         ↓ (finish the series)
-No more episodes → Show removed from all playlists
+No more episodes → Removed from all playlists
 ```
 
 ### Using with Other Addons
 
 #### Skin Widgets
 
-Most Kodi skins support widgets on the home screen. You can create a widget that:
-- Shows your "Continue Watching" content
-- Shows available "Start Fresh" shows
-- Displays all EasyTV-tracked shows
+Most Kodi skins support widgets on the home screen. You can create widgets for:
+- **Continue Watching** — Shows you're in the middle of
+- **Start Fresh** — Shows ready to start a new season
+- **Show Premieres** — Brand new shows to discover
+- **Season Premieres** — New seasons waiting for you
+- **All Shows** — Everything EasyTV is tracking
 
-Configure your skin's widget to use the EasyTV playlist as its source.
+Configure your skin's widget to use an EasyTV playlist as its source.
 
 #### PseudoTV Live
 
@@ -210,19 +216,38 @@ You can use EasyTV playlists as criteria in your own smart playlists:
 
 ### Playlist XML Structure
 
-The playlists use a special format that identifies shows by filename:
+The playlists use a special format that identifies shows by their numeric ID and filename:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <smartplaylist type="episodes">
     <n>EasyTV - All Shows</n>
     <match>one</match>
-    <!--Breaking Bad--><rule field="filename" operator="is"><value>Breaking.Bad.S02E06.mkv</value></rule>
-    <!--The Office--><rule field="filename" operator="is"><value>The.Office.S04E02.mkv</value></rule>
+    <!--42--><rule field="filename" operator="is"><value>Breaking.Bad.S02E06.mkv</value></rule>
+    <!--156--><rule field="filename" operator="is"><value>The.Office.S04E02.mkv</value></rule>
 </smartplaylist>
 ```
 
-Each show has a comment tag for identification, followed by a filename rule.
+Each show has a comment tag with its numeric ID for identification, followed by a filename rule.
+
+### Plugin Content Support
+
+EasyTV's auto-playlists work with plugin-based libraries like **Jellyfin**, **Emby**, and **Plex**. For plugin content, the full plugin URL is used instead of a simple filename:
+
+```xml
+<!--42--><rule field="filename" operator="is"><value>plugin://plugin.video.jellyfin/...</value></rule>
+```
+
+This happens automatically — no configuration needed.
+
+### Special Characters
+
+Filenames with special characters (`&`, `<`, `>`) are automatically escaped to ensure valid XML:
+
+```xml
+<!-- "Pam & Tommy" becomes: -->
+<value>Pam &amp; Tommy.S01E05.mkv</value>
+```
 
 ### Performance Note
 

@@ -266,10 +266,12 @@ When enabled, if you're about to play S02E05 but S02E03 is unwatched, EasyTV ask
 | **Show notification when ready** | On / Off | On | Notify when library scan completes on startup |
 | **Auto-create 'Next Episodes' playlists** | On / Off | Off | Maintain smart playlists for other addons |
 
-**Auto-created playlists:** When enabled, EasyTV maintains three `.xsp` files:
+**Auto-created playlists:** When enabled, EasyTV maintains five `.xsp` files:
 - EasyTV - All Shows
 - EasyTV - Continue Watching
 - EasyTV - Start Fresh
+- EasyTV - Show Premieres (S01E01 — brand new shows)
+- EasyTV - Season Premieres (S02E01+ — new seasons)
 
 See [Advanced Features](Advanced-Features#auto-created-smart-playlists) for details.
 
