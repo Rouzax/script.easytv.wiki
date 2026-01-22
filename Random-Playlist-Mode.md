@@ -185,6 +185,8 @@ Control whether EasyTV automatically skips to where you left off.
 
 Same behavior for movies.
 
+> **Catch-up buffer:** When resuming, EasyTV seeks to 10 seconds *before* your last position. This gives you a moment to remember where you were before the action continues.
+
 > **Note:** These settings work independently from partial prioritization. You can prioritize partials without auto-seeking, or vice versa.
 
 ---
