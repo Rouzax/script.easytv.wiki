@@ -180,7 +180,7 @@ Settings that depend on your **Playlist content** selection:
 | **Episode selection** | Unwatched only / Watched only / Both | Unwatched only | Which episodes to include |
 | **Unwatched episode chance** | 0-100% (slider) | 50% | In "Both" mode, how often to pick unwatched |
 | **Start playlist with unfinished episodes** | On / Off | On | Prioritize partially watched episodes |
-| **Seek to resume point for episodes** | On / Off | On | Auto-skip to where you left off |
+| **Seek to resume point for episodes**        | Auto-skip to where you left off in partial episodes (seeks 10 seconds before) | On             | TV episodes included      |
 
 #### Movie Settings
 
@@ -190,7 +190,7 @@ Settings that depend on your **Playlist content** selection:
 |---------|---------|---------|-------------|
 | **Movie selection** | Unwatched only / Watched only / Both | Unwatched only | Which movies to include |
 | **Start playlist with unfinished movies** | On / Off | On | Prioritize partially watched movies |
-| **Seek to resume point for movies** | On / Off | On | Auto-skip to where you left off |
+| **Seek to resume point for movies**          | Auto-skip to where you left off in partial movies (seeks 10 seconds before)   | On             | Movies included           |
 | **Start watched movies at random point** | On / Off | Off | Start 5-75% through watched movies |
 | **Filter movies by playlist...** | (button) | All movies | Limit movies using a smart playlist |
 
