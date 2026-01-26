@@ -288,30 +288,29 @@ You can use EasyTV playlists as criteria in your own smart playlists:
 ### Playlist XML Structure
 
 Episode playlists identify content by filename:
-
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <smartplaylist type="episodes">
-    <n>EasyTV - Episode - All Shows</n>
+    <name>EasyTV - Episode - All Shows</name>
     <match>one</match>
     <!--42--><rule field="filename" operator="is"><value>Breaking.Bad.S02E06.mkv</value></rule>
     <!--156--><rule field="filename" operator="is"><value>The.Office.S04E02.mkv</value></rule>
 </smartplaylist>
 ```
 
-TVShow playlists identify content by show ID:
-
+TVShow playlists identify content by show title:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <smartplaylist type="tvshows">
-    <n>EasyTV - TVShow - All Shows</n>
+    <name>EasyTV - TVShow - Continue Watching</name>
     <match>one</match>
-    <rule field="tvshowid" operator="is"><value>42</value></rule>
-    <rule field="tvshowid" operator="is"><value>156</value></rule>
+    <!--42--><rule field="title" operator="is"><value>Breaking Bad</value></rule>
+    <!--156--><rule field="title" operator="is"><value>The Office</value></rule>
+    <order direction="ascending">sorttitle</order>
 </smartplaylist>
 ```
 
-Each entry has a comment tag with the show's numeric ID for identification.
+Each entry has a comment with the show's numeric ID for internal tracking.
 
 ### Plugin Content Support
 
