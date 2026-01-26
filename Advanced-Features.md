@@ -22,7 +22,7 @@ Create multiple EasyTV instances with completely independent settings. Each clon
 1. Go to **Settings → Advanced → Tools**
 2. Click **Create EasyTV copy...**
 3. Enter a name for the clone (e.g., "Kids TV", "Comedies")
-4. EasyTV creates a new addon with the name you specified
+4. A progress dialog shows the creation steps
 5. A prompt offers to restart Kodi (recommended)
 
 ### What Gets Created
@@ -50,6 +50,7 @@ Clones share:
 - The core EasyTV code
 - The background service's show/episode data
 - Duration cache
+- Auto-created smart playlists (managed by main addon only)
 
 Clones do NOT affect:
 - Each other's settings
@@ -63,7 +64,8 @@ When you update EasyTV (install a new version), clones need to be updated too:
 2. EasyTV detects the version mismatch
 3. A dialog appears: "EasyTV has updated and this clone is now out of date"
 4. Click **Yes** to update
-5. Restart Kodi when prompted
+5. A progress dialog shows the update steps
+6. Restart Kodi when prompted
 
 The update process:
 - Preserves all clone settings
@@ -77,6 +79,32 @@ The update process:
 3. Click **Uninstall**
 
 This removes only the clone, not the main EasyTV addon.
+
+### Power User Pattern: Main as Service, Clones as Entry Points
+
+For advanced setups, you can use the main EasyTV addon purely as a background service manager while using clones as your actual entry points. This pattern is useful when you want different "channels" for different types of content.
+
+**Example setup:**
+
+| Addon | Purpose | Configuration |
+|-------|---------|---------------|
+| **Main EasyTV** | Background service only | Filters to master playlist, generates smart playlists, never launched directly |
+| **EasyTV - In Progress** | Continue watching | Launches to Browse Mode, sorted by last watched |
+| **EasyTV - Season Premiere** | New seasons | Filters to Season Premieres playlist |
+| **EasyTV - Show Premiere** | New shows to start | Filters to Show Premieres playlist |
+
+**Benefits:**
+- Each clone can be added to your home screen as a separate menu item
+- Different filters for different viewing moods
+- Main addon handles all background work and smart playlist generation
+- Smart playlists inherit the main addon's show filter (if enabled)
+
+**Setup steps:**
+1. Configure the main addon's show filter to your master playlist
+2. Enable smart playlist export and "Apply show filter to smart playlists" on the main addon
+3. Create clones for each "channel" you want
+4. Configure each clone with its own filter or launch behavior
+5. Add clones to your skin's home menu
 
 ---
 
@@ -134,22 +162,50 @@ Copy your "next episode" files to another location — perfect for offline viewi
 
 ## Auto-Created Smart Playlists
 
-EasyTV can automatically maintain five smart playlists for use by other addons or skin widgets.
+EasyTV can automatically maintain smart playlists for use by other addons or skin widgets. There are two types of playlists: **Episode playlists** for channel surfing and **TVShow playlists** for skin widgets.
 
 ### Enabling Auto-Playlists
 
 1. Go to **Settings → Advanced → Background Service**
-2. Enable **Auto-create 'Next Episodes' playlists**
+2. Enable **Export Episode smart playlists** for channel surfing playlists
+3. Enable **Export TVShow smart playlists** for skin widget playlists
+
+You can enable one or both depending on your needs.
+
+### Episode vs TVShow Playlists
+
+EasyTV creates two parallel sets of playlists with the same categories but different purposes:
+
+| Type | Use Case | Ordering | Shows... |
+|------|----------|----------|----------|
+| **Episode** | Channel surfing, random playback | Random | The specific episode file to play |
+| **TVShow** | Skin widgets, browsing | Alphabetical by title | The show itself (navigate to episode from there) |
+
+**Episode playlists** are ideal when you want Kodi to play content directly — each entry points to a specific episode file.
+
+**TVShow playlists** are ideal for home screen widgets where you want to browse shows visually — each entry is a TV show, and selecting it takes you to that show's page where you can see the next episode.
 
 ### Created Playlists
 
+#### Episode Playlists
+
 | Playlist | Filename | Contents |
 |----------|----------|----------|
-| **All Shows** | `EasyTV - All Shows.xsp` | Every show with an on-deck episode |
-| **Continue Watching** | `EasyTV - Continue Watching.xsp` | Shows mid-season (episode 2+) |
-| **Start Fresh** | `EasyTV - Start Fresh.xsp` | Shows at season start (episode 1) |
-| **Show Premieres** | `EasyTV - Show Premieres.xsp` | Shows at S01E01 (brand new shows) |
-| **Season Premieres** | `EasyTV - Season Premieres.xsp` | Shows at S02E01+ (new season of existing show) |
+| **All Shows** | `EasyTV - Episode - All Shows.xsp` | Every show with an on-deck episode |
+| **Continue Watching** | `EasyTV - Episode - Continue Watching.xsp` | Shows mid-season (episode 2+) |
+| **Start Fresh** | `EasyTV - Episode - Start Fresh.xsp` | Shows at season start (episode 1) |
+| **Show Premieres** | `EasyTV - Episode - Show Premieres.xsp` | Shows at S01E01 (brand new shows) |
+| **Season Premieres** | `EasyTV - Episode - Season Premieres.xsp` | Shows at S02E01+ (new season of existing show) |
+
+#### TVShow Playlists
+
+| Playlist | Filename | Contents |
+|----------|----------|----------|
+| **All Shows** | `EasyTV - TVShow - All Shows.xsp` | Every show with an on-deck episode |
+| **Continue Watching** | `EasyTV - TVShow - Continue Watching.xsp` | Shows mid-season (episode 2+) |
+| **Start Fresh** | `EasyTV - TVShow - Start Fresh.xsp` | Shows at season start (episode 1) |
+| **Show Premieres** | `EasyTV - TVShow - Show Premieres.xsp` | Shows at S01E01 (brand new shows) |
+| **Season Premieres** | `EasyTV - TVShow - Season Premieres.xsp` | Shows at S02E01+ (new season of existing show) |
 
 ### Location
 
@@ -157,6 +213,17 @@ Playlists are created in:
 ```
 special://profile/playlists/video/
 ```
+
+### Filtering Playlists by Show Selection
+
+If you use a show filter (Settings → Shows → Show Filter), you can apply that same filter to your auto-created playlists:
+
+1. Go to **Settings → Advanced → Background Service**
+2. Enable **Apply show filter to smart playlists**
+
+When enabled, only shows matching your TV show playlist filter will appear in the generated smart playlists. This is useful when you want your skin widgets to show the same filtered content as your EasyTV experience.
+
+**Important:** This setting only works on the **main EasyTV addon**, not on clones. Clones don't maintain smart playlists — they rely on the main addon's background service for playlist generation. If you want filtered playlists, configure the filter and this setting on the main addon.
 
 ### How Categorization Works
 
@@ -188,47 +255,63 @@ You're at S02E02 → All Shows + Continue Watching
 No more episodes → Removed from all playlists
 ```
 
-### Using with Other Addons
+### Using with Skin Widgets
 
-#### Skin Widgets
+Most Kodi skins support widgets on the home screen. For the best experience:
 
-Most Kodi skins support widgets on the home screen. You can create widgets for:
-- **Continue Watching** — Shows you're in the middle of
-- **Start Fresh** — Shows ready to start a new season
-- **Show Premieres** — Brand new shows to discover
-- **Season Premieres** — New seasons waiting for you
-- **All Shows** — Everything EasyTV is tracking
+1. Enable **Export TVShow smart playlists** in EasyTV settings
+2. Configure your skin's widget to use an EasyTV TVShow playlist as its source
+3. Choose the category that fits your widget's purpose:
+   - **Continue Watching** — Shows you're in the middle of
+   - **Start Fresh** — Shows ready to start a new season
+   - **Show Premieres** — Brand new shows to discover
+   - **Season Premieres** — New seasons waiting for you
+   - **All Shows** — Everything EasyTV is tracking
 
-Configure your skin's widget to use an EasyTV playlist as its source.
+TVShow playlists display show artwork and metadata, making them ideal for visual widgets.
 
-#### PseudoTV Live
+### Using with PseudoTV Live
 
 If you use PseudoTV Live for virtual TV channels:
-1. Enable EasyTV's auto-playlists
-2. Create a channel from an EasyTV playlist
+1. Enable **Export Episode smart playlists** in EasyTV settings
+2. Create a channel from an EasyTV Episode playlist
 3. The channel automatically has your tracked episodes
 
-#### Other Smart Playlists
+Episode playlists work better here because they point directly to playable episode files.
+
+### Using in Other Smart Playlists
 
 You can use EasyTV playlists as criteria in your own smart playlists:
-- Create a playlist with rule: "Playlist is EasyTV - Continue Watching"
+- Create a playlist with rule: "Playlist is EasyTV - Episode - Continue Watching"
 - Combine with other rules (genre, year, etc.)
 
 ### Playlist XML Structure
 
-The playlists use a special format that identifies shows by their numeric ID and filename:
+Episode playlists identify content by filename:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <smartplaylist type="episodes">
-    <n>EasyTV - All Shows</n>
+    <n>EasyTV - Episode - All Shows</n>
     <match>one</match>
     <!--42--><rule field="filename" operator="is"><value>Breaking.Bad.S02E06.mkv</value></rule>
     <!--156--><rule field="filename" operator="is"><value>The.Office.S04E02.mkv</value></rule>
 </smartplaylist>
 ```
 
-Each show has a comment tag with its numeric ID for identification, followed by a filename rule.
+TVShow playlists identify content by show ID:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<smartplaylist type="tvshows">
+    <n>EasyTV - TVShow - All Shows</n>
+    <match>one</match>
+    <rule field="tvshowid" operator="is"><value>42</value></rule>
+    <rule field="tvshowid" operator="is"><value>156</value></rule>
+</smartplaylist>
+```
+
+Each entry has a comment tag with the show's numeric ID for identification.
 
 ### Plugin Content Support
 

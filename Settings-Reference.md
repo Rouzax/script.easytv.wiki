@@ -264,14 +264,22 @@ When enabled, if you're about to play S02E05 but S02E03 is unwatched, EasyTV ask
 | Setting | Options | Default | Description |
 |---------|---------|---------|-------------|
 | **Show notification when ready** | On / Off | On | Notify when library scan completes on startup |
-| **Auto-create 'Next Episodes' playlists** | On / Off | Off | Maintain smart playlists for other addons |
+| **Export Episode smart playlists** | On / Off | Off | Create Episode-type playlists for channel surfing |
+| **Export TVShow smart playlists** | On / Off | Off | Create TVShow-type playlists for skin widgets |
+| **Apply show filter to smart playlists** | On / Off | Off | Only include shows matching your show filter |
 
-**Auto-created playlists:** When enabled, EasyTV maintains five `.xsp` files:
-- EasyTV - All Shows
-- EasyTV - Continue Watching
-- EasyTV - Start Fresh
-- EasyTV - Show Premieres (S01E01 — brand new shows)
-- EasyTV - Season Premieres (S02E01+ — new seasons)
+**Episode playlists** point to specific episode files and are ordered randomly — ideal for channel surfing or PseudoTV Live.
+
+**TVShow playlists** point to shows (not episodes) and are ordered alphabetically — ideal for skin widgets that browse by show artwork.
+
+**Apply show filter:** When enabled, the auto-created playlists respect your TV show filter (Settings → Shows). This only works on the main addon, not clones.
+
+When enabled, EasyTV maintains ten `.xsp` files (five Episode, five TVShow):
+- All Shows
+- Continue Watching
+- Start Fresh
+- Show Premieres (S01E01 — brand new shows)
+- Season Premieres (S02E01+ — new seasons)
 
 See [Advanced Features](Advanced-Features#auto-created-smart-playlists) for details.
 
@@ -313,6 +321,7 @@ Some settings only appear based on other settings:
 | Prompt timeout, default action | "Ask to watch next episode" is On |
 | Maximum shows | "Limit shows displayed" is On |
 | Duration min/max | "Enable duration filter" is On |
+| Apply show filter to smart playlists | Episode or TVShow playlists enabled |
 
 ---
 
