@@ -146,7 +146,8 @@ After updating EasyTV, a clone still shows old behavior.
 **Solution:**
 1. Launch the clone
 2. Accept the update prompt when it appears
-3. Restart Kodi when prompted
+3. A progress dialog shows the update steps
+4. Restart Kodi when prompted
 
 **If no prompt appears:**
 - The clone may already be updated
@@ -188,6 +189,62 @@ Shows outside your duration range still appear.
 | Filter was just changed | Refresh the list or restart service |
 
 **Note:** Duration is calculated from video file stream metadata. Shows without this data (some streaming sources) will have duration=0 and be excluded when filtering.
+
+---
+
+### Multi-Instance Sync Issues
+
+If you're using [multi-instance sync](Multi-Instance-Sync), these are the most common problems.
+
+#### Database Unavailable
+
+**Symptoms:** Log shows `Using window property storage` instead of `Using shared database storage`. Sync is silently inactive.
+
+**Solutions:**
+1. Verify Kodi can access the shared database (your library loads normally)
+2. Check `advancedsettings.xml` has `<videodatabase>` with `<type>mysql</type>`
+3. Ensure `script.module.pymysql` addon is installed
+4. Check the database server is running and reachable from this device
+
+#### Devices Not Syncing
+
+**Symptoms:** You watch on one device but the other still shows the old next episode.
+
+**Solutions:**
+1. Confirm multi-instance sync is enabled on **all** devices
+2. Verify all devices connect to the **same** database server and database name
+3. Check logs on each device — look for `Using shared database storage`
+4. Ensure random-order shows and positioned specials settings match across devices
+
+#### pymysql Missing
+
+**Symptoms:** A dialog appears saying "pymysql not available" and sync disables itself.
+
+**Solution:** Install `script.module.pymysql` from the Kodi addon repository. It's normally installed as an EasyTV dependency, but may be missing if you installed EasyTV manually.
+
+#### Service Stops After Overnight Idle
+
+**Symptoms:** EasyTV stops tracking and shows stale data after being idle overnight. Requires Kodi restart.
+
+**Solution:** Update to EasyTV v1.4.0 or later. Earlier versions had a bug where MariaDB connections going idle overnight caused an unhandled exception that silently killed the background service.
+
+---
+
+### Smart Playlist Names Changed
+
+After updating from v1.2.3 or earlier, skin widgets that reference EasyTV playlists may break.
+
+**Cause:** v1.2.4 renamed all auto-created playlist files to include a type prefix (`Episode` or `TVShow`).
+
+**Solution:** Update your skin widget or PseudoTV Live configuration with the new filenames:
+
+| Old Filename | New Filename |
+|-------------|-------------|
+| `EasyTV - All Shows.xsp` | `EasyTV - Episode - All Shows.xsp` |
+| `EasyTV - Continue Watching.xsp` | `EasyTV - Episode - Continue Watching.xsp` |
+| `EasyTV - Start Fresh.xsp` | `EasyTV - Episode - Start Fresh.xsp` |
+
+See the [Migration Guide](Migration-Guide#v124--smart-playlist-overhaul) for full details.
 
 ---
 
@@ -249,6 +306,15 @@ A: Yes. Each Kodi profile has separate EasyTV settings and data.
 
 **Q: Does EasyTV work with streaming addons?**
 A: Partially. EasyTV tracks library content. Streaming addons may not update library watch status, so tracking may be incomplete.
+
+**Q: Can I use EasyTV on multiple Kodi devices?**
+A: Yes! With [multi-instance sync](Multi-Instance-Sync), your watch progress stays in sync across all devices. Requires a shared MySQL/MariaDB video database.
+
+**Q: What are "positioned specials"?**
+A: Some shows have specials that belong between specific episodes (TVDB provides this positioning data). When enabled in Settings → Shows, these specials appear at their correct position in the watch order instead of being excluded.
+
+**Q: My skin widgets stopped showing EasyTV playlists after updating.**
+A: Playlist filenames changed in v1.2.4. See the [Migration Guide](Migration-Guide#v124--smart-playlist-overhaul) for the old-to-new filename mapping.
 
 ---
 

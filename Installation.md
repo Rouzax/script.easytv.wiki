@@ -7,6 +7,7 @@
 | **Kodi Version** | Kodi 21 (Omega) or Kodi 22 (Piers) or later |
 | **Library** | A TV library with watched/unwatched episode tracking |
 | **Optional** | Movies library (for mixed playlists) |
+| **Optional** | Shared MySQL/MariaDB database + `script.module.pymysql` (for [multi-instance sync](Multi-Instance-Sync)) |
 
 > ⚠️ **Not compatible** with Kodi 20 (Nexus) or earlier versions. EasyTV uses Python 3.8+ features and Kodi 21+ APIs.
 
@@ -128,7 +129,15 @@ For debugging, you can verify EasyTV is tracking shows:
 
 ---
 
+## Multi-Device Setup
+
+If you run Kodi on multiple devices with a shared MySQL/MariaDB video database, EasyTV can sync watch progress across all of them. See [Multi-Instance Sync](Multi-Instance-Sync) for setup instructions.
+
+---
+
 ## Updating EasyTV
+
+> **Tip:** When upgrading across major feature releases, check the [Migration Guide](Migration-Guide) for any breaking changes or required actions.
 
 ### Manual Update
 

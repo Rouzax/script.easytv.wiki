@@ -16,6 +16,8 @@
 
 ### Advanced
 - [[Advanced Features]]
+- [[Multi-Instance Sync]]
+- [[Migration Guide]]
 - [[Troubleshooting and FAQ]]
 
 ---

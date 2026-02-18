@@ -39,6 +39,8 @@ EasyTV maintains a list of the **next episode to watch** for every TV show in yo
 - **[Random-Order Shows](Random-Order-Shows)** — Sitcoms, cartoons, and other shuffle-friendly content
 - **[Smart Playlist Integration](Smart-Playlist-Integration)** — Endless filtering possibilities
 - **[Clone Feature](Advanced-Features#clone-feature)** — Multiple EasyTV instances with different configs
+- **[Multi-Instance Sync](Multi-Instance-Sync)** — Share watch progress across multiple Kodi devices
+- **Positioned Specials** — Include TVDB-positioned specials in the watch order
 
 ---
 
@@ -64,6 +66,8 @@ That's it. EasyTV's background service handles everything automatically.
 | **[Smart Playlist Examples](Smart-Playlist-Examples)** | Ready-to-use playlist files |
 | **[Random-Order Shows](Random-Order-Shows)** | Shuffle-friendly shows explained |
 | **[Advanced Features](Advanced-Features)** | Clones, exporter, auto-playlists |
+| **[Multi-Instance Sync](Multi-Instance-Sync)** | Share progress across Kodi devices |
+| **[Migration Guide](Migration-Guide)** | Upgrade notes and breaking changes |
 | **[Troubleshooting & FAQ](Troubleshooting-and-FAQ)** | Common issues and solutions |
 
 ---

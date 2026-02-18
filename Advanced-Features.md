@@ -52,9 +52,9 @@ Clones share:
 - Duration cache
 - Auto-created smart playlists (managed by main addon only)
 
-Clones do NOT affect:
-- Each other's settings
-- The main EasyTV addon's settings
+Clones do NOT:
+- Affect each other's settings or the main addon's settings
+- Participate in [multi-instance sync](Multi-Instance-Sync) — clones use the main addon's local data only
 
 ### Updating Clones
 
@@ -161,6 +161,8 @@ Copy your "next episode" files to another location — perfect for offline viewi
 ---
 
 ## Auto-Created Smart Playlists
+
+> **Upgraded from v1.2.3 or earlier?** Playlist filenames changed in v1.2.4. If your skin widgets or PseudoTV Live channels reference old EasyTV playlist names, see the [Migration Guide](Migration-Guide#v124--smart-playlist-overhaul) for the filename mapping.
 
 EasyTV can automatically maintain smart playlists for use by other addons or skin widgets. There are two types of playlists: **Episode playlists** for channel surfing and **TVShow playlists** for skin widgets.
 
@@ -411,5 +413,7 @@ Each line includes:
 
 - **[Installation](Installation)** — Initial setup
 - **[Settings Reference](Settings-Reference)** — All settings explained
+- **[Multi-Instance Sync](Multi-Instance-Sync)** — Share progress across devices
 - **[Troubleshooting](Troubleshooting-and-FAQ)** — Common issues
 - **[Smart Playlist Integration](Smart-Playlist-Integration)** — Using playlists for filtering
+- **[Migration Guide](Migration-Guide)** — Upgrade notes and breaking changes

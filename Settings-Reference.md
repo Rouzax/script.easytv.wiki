@@ -98,10 +98,15 @@ See [Random-Order Shows](Random-Order-Shows) for full details.
 |---------|---------|---------|-------------|
 | **Include series premieres** | On / Off | On | Include S01E01 episodes from shows you haven't started |
 | **Include season premieres** | On / Off | On | Include SxxE01 episodes (first episode of each season) |
+| **Include positioned specials in watch order** | On / Off | Off | Insert TVDB-positioned specials at their designated place in the episode sequence |
 
 **Series premieres:** When Off, only shows you've already begun watching appear.
 
 **Season premieres:** When Off, shows only appear when you're mid-season. Useful if you prefer to continue seasons from where you left off rather than restarting at episode 1.
+
+**Positioned specials:** Some shows have specials that TVDB marks as belonging between specific episodes (e.g., a special that should be watched between S10E55 and S10E56). When enabled, these specials appear at their designated position in the watch order. Specials without TVDB positioning data remain excluded. *(Added in v1.4.0)*
+
+> **Multi-instance sync users:** Configure this setting identically on all devices. Different values will cause devices to disagree on the next episode. See [Multi-Instance Sync](Multi-Instance-Sync#consistent-settings).
 
 ---
 
@@ -283,6 +288,19 @@ When enabled, EasyTV maintains ten `.xsp` files (five Episode, five TVShow):
 
 See [Advanced Features](Advanced-Features#auto-created-smart-playlists) for details.
 
+### Multi-Instance Sync
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Multi-instance sync** | On / Off | Off | Share watch progress across multiple Kodi devices via shared MySQL/MariaDB |
+| **Clear sync data** | (button) | — | Delete all shared sync data and reset revision counter |
+
+**Visibility:** "Clear sync data" only appears when "Multi-instance sync" is On.
+
+**Requirements:** A shared MySQL/MariaDB video database (configured in `advancedsettings.xml`) and the `script.module.pymysql` addon.
+
+See [Multi-Instance Sync](Multi-Instance-Sync) for full setup and usage documentation. *(Added in v1.3.0)*
+
 ### Debugging
 
 | Setting | Options | Default | Description |
@@ -322,6 +340,7 @@ Some settings only appear based on other settings:
 | Maximum shows | "Limit shows displayed" is On |
 | Duration min/max | "Enable duration filter" is On |
 | Apply show filter to smart playlists | Episode or TVShow playlists enabled |
+| Clear sync data | "Multi-instance sync" is On |
 
 ---
 

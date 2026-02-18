@@ -193,6 +193,12 @@ When you remove a show from random order:
 
 ---
 
+## Multi-Instance Sync Note
+
+If you use [multi-instance sync](Multi-Instance-Sync), configure your random-order shows **identically on all devices**. Random-order shows pick a different episode than sequential shows, so mismatched selections will cause devices to disagree on the next episode for affected shows.
+
+---
+
 ## Technical Details
 
 ### What Gets Randomized
