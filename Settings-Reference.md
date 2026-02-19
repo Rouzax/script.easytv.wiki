@@ -205,12 +205,13 @@ Settings that depend on your **Playlist content** selection:
 
 | Setting | Options | Default | Description |
 |---------|---------|---------|-------------|
-| **Movie ratio** | 0.0-1.0 (slider) | 1.0 | Balance between movies and TV episodes |
+| **Movie chance** | 0-100% (slider, step 5) | 25% | How much of the playlist should be movies |
 
-**Movie ratio values:**
-- **0.0** = No movies (effectively TV only)
-- **0.5** = Movies appear half as often as TV
-- **1.0** = Equal chance of movie or TV episode
+**Movie chance values:**
+- **0%** = No movies (TV only)
+- **25%** = About a quarter movies (default)
+- **50%** = Equal mix of movies and TV
+- **100%** = All movies
 
 ### Notifications
 
@@ -331,7 +332,7 @@ Some settings only appear based on other settings:
 | Selection method options | "Use only selected shows" is On |
 | Episode selection, TV partial settings | Playlist content includes TV |
 | Movie selection, movie partial settings | Playlist content includes movies |
-| Movie ratio | Playlist content is "TV and movies" |
+| Movie chance | Playlist content is "TV and movies" |
 | Unwatched episode chance | Episode selection is "Both" |
 | Start watched movies at random point | Movie selection includes watched |
 | Allow multiple episodes | Playlist content is not "Movies only" |

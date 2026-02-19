@@ -89,17 +89,20 @@ When **Playlist content** includes movies:
 | **Watched only** | Movies you've already watched |
 | **Both** | Mix of new and rewatches |
 
-### Movie Ratio
+### Movie Chance
 
-**Settings → Random Playlist → Content Options → Movie ratio**
+**Settings → Random Playlist → Content Options → Movie chance**
 
-Controls the balance between movies and TV episodes (only for "TV and movies" mode).
+Controls the percentage of the playlist devoted to movies (only for "TV and movies" mode).
 
-| Value | Result |
-|-------|--------|
-| **0.0** | No movies (TV only) |
-| **0.5** | Movies appear half as often as TV |
-| **1.0** | Equal chance of movie or TV episode |
+| Value | Result (20-item playlist) |
+|-------|--------------------------|
+| **0%** | No movies (TV only) |
+| **10%** | ~2 movies |
+| **25%** | ~5 movies (default) |
+| **50%** | ~10 movies (equal mix) |
+| **75%** | ~15 movies |
+| **100%** | All movies |
 
 ### Start Watched Movies at Random Point
 
@@ -364,7 +367,7 @@ Random playlist generation typically takes a few seconds, depending on:
 
 - Playlist content: TV and movies
 - Playlist length: 5
-- Movie ratio: 1.0 (equal chance)
+- Movie chance: 100%
 - Movie selection: Unwatched only
 - Movie playlist filter: "Highly Rated Movies" smart playlist
 
