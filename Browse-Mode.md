@@ -64,7 +64,10 @@ All views and dialogs use your selected accent color theme. Change via **Setting
 | **Ember** | Red |
 | **Nightfall** | Blue |
 
-![Card List in Ultraviolet theme](images/view-card-list-ultraviolet.png)
+| | |
+|---|---|
+| ![Golden Hour](images/view-split-golden-hour.png) | ![Ultraviolet](images/view-split-ultraviolet.png) |
+| ![Ember](images/view-split-ember.png) | ![Nightfall](images/view-split-nightfall.png) |
 
 ---
 
