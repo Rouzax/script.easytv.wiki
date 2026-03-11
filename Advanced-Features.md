@@ -44,6 +44,17 @@ Each clone has its own:
 - Random playlist configuration
 - All playback settings
 
+### Custom Icons for Clones
+
+Each clone can have its own custom icon, making them visually distinct in Kodi menus:
+
+1. Open the clone's settings
+2. Go to **EasyTV > Appearance**
+3. Click **Set custom icon**
+4. Choose an image file
+
+This makes it easy to identify different clones at a glance (e.g., a kids icon for a kids-only clone).
+
 ### Clone Limitations
 
 Clones share:

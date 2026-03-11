@@ -68,6 +68,10 @@ When EasyTV installs, its background service starts and:
 
 Once the "Database analysis complete" notification appears:
 
+When you first launch EasyTV, you'll see the main dialog:
+
+![Main dialog](images/dialog-main.png)
+
 1. **From Add-ons menu**
    - Go to **Add-ons → Program add-ons → EasyTV**
 

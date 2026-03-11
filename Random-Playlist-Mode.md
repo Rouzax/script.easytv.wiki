@@ -231,17 +231,7 @@ Get prompted to generate another playlist when the current one ends.
 
 When enabled, a dialog appears after the last item finishes:
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                       Playlist Finished                             │
-│                                                                     │
-│     Generate another playlist with the same settings?               │
-│                                                                     │
-│              [ Generate ]          [ Stop ]                         │
-│                                                                     │
-│                    Auto-closing in 15 seconds...                    │
-└─────────────────────────────────────────────────────────────────────┘
-```
+![Playlist Finished dialog](images/dialog-playlist-finished.png)
 
 ### Countdown Duration
 

@@ -26,7 +26,7 @@ EasyTV maintains a list of the **next episode to watch** for every TV show in yo
 ### 🎬 Core
 - **Smart Episode Tracking** — Always knows your next episode, even with gaps in watch history
 - **Instant Updates** — Lists refresh immediately when you finish watching
-- **Multiple View Styles** — Standard list, poster view, or big screen mode
+- **Multiple View Styles** — Card List, Posters, Big Screen, and Split View with 4 accent color themes
 
 ### 🎲 Random Playlists
 - **Mix Content** — TV episodes, movies, or both
@@ -41,6 +41,8 @@ EasyTV maintains a list of the **next episode to watch** for every TV show in yo
 - **[Clone Feature](Advanced-Features#clone-feature)** — Multiple EasyTV instances with different configs
 - **[Multi-Instance Sync](Multi-Instance-Sync)** — Share watch progress across multiple Kodi devices
 - **Positioned Specials** — Include TVDB-positioned specials in the watch order
+- **[Theme Selection](Browse-Mode#themes)** — Golden Hour, Ultraviolet, Ember, or Nightfall accent colors
+- **Custom Icon** — Set your own addon icon for EasyTV and clones
 
 ---
 

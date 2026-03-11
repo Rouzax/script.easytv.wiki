@@ -2,17 +2,7 @@
 
 Browse Mode displays all your TV shows with their next episode ready to play. You're in control — scan the list, pick what you're in the mood for, and start watching.
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        EasyTV Episode List                          │
-├─────────────────────────────────────────────────────────────────────┤
-│  Breaking Bad          S02E03 - Bit by a Dead Bee      2 days ago   │
-│  The Office            S04E01 - Fun Run                5 days ago   │
-│  Better Call Saul      S01E01 - Uno                    ← New Show   │
-│  Parks and Recreation  S03E12 - Eagleton               1 week ago   │
-│  ...                                                                │
-└─────────────────────────────────────────────────────────────────────┘
-```
+![Card List view](images/view-card-list-golden-hour.png)
 
 ---
 
@@ -27,49 +17,60 @@ Browse Mode displays all your TV shows with their next episode ready to play. Yo
 
 ## View Styles
 
-EasyTV offers three visual layouts. Change via **Settings → Browse Mode → Appearance → View style**.
+EasyTV offers four visual layouts. Change via **Settings > Browse Mode > Appearance > View style**.
 
-### Standard
+### Card List (Default)
 
-The default list view with episode details:
+The default view with data-dense rows. Each row shows the show's poster, name, episode title, season/episode number, last watched date, and progress percentage.
 
-| Element | Description |
-|---------|-------------|
-| Show name | TV show title |
-| Episode info | Season, episode number, title |
-| Last watched | Days since you last watched this show |
+Best for: Quick navigation with detailed information at a glance.
 
-Best for: Quick navigation, detailed information at a glance.
+![Card List - Golden Hour theme](images/view-card-list-golden-hour.png)
 
 ### Posters
 
-A visual grid showing show poster artwork:
-
-| Element | Description |
-|---------|-------------|
-| Poster art | Show's poster image from your library |
-| Episode overlay | Season/episode number displayed on the poster |
-| Progress indicator | Visual indicator of watch progress |
+A visual grid showing show poster artwork. The focused show displays episode details and plot summary in the bottom-left corner.
 
 Best for: Visual browsing, recognizing shows by artwork.
 
+![Posters view](images/view-posters.png)
+
 ### Big Screen
 
-Large artwork optimized for 10-foot viewing:
+Large poster artwork on the left with episode details and a scrollable show list on the right. Optimized for 10-foot viewing from a distance.
 
-| Element | Description |
-|---------|-------------|
-| Large poster | Prominent show artwork |
-| Episode details | Full episode information in large text |
-| Plot summary | Episode description when available |
+Best for: Living room viewing from a couch, remote control navigation.
 
-Best for: Living room viewing from a distance, remote control navigation.
+![Big Screen view](images/view-big-screen.png)
+
+### Split View
+
+Two-column layout: a compact show list on the left and a detail panel on the right showing the focused show's poster, season/episode info, stats (progress, unwatched, watched, skipped), and plot summary.
+
+Best for: Balanced browsing with details always visible.
+
+![Split View](images/view-split-golden-hour.png)
+
+---
+
+## Themes
+
+All views and dialogs use your selected accent color theme. Change via **Settings > EasyTV > Appearance > Theme**.
+
+| Theme | Accent Color |
+|-------|-------------|
+| **Golden Hour** (default) | Warm orange/golden |
+| **Ultraviolet** | Purple |
+| **Ember** | Red |
+| **Nightfall** | Blue |
+
+![Card List in Ultraviolet theme](images/view-card-list-ultraviolet.png)
 
 ---
 
 ## Sorting Options
 
-Control how shows are ordered. Change via **Settings → Browse Mode → Sorting**.
+Control how shows are ordered. Change via **Settings > Browse Mode > Sorting**.
 
 | Sort Method | Description | Use Case |
 |-------------|-------------|----------|
@@ -153,7 +154,7 @@ A quick way to play everything from your current position to the end of the list
 
 **How it works:**
 1. Navigate to a show in the list
-2. Open context menu → **Play From Here**
+2. Open context menu > **Play From Here**
 3. EasyTV creates a playlist starting with that episode
 4. All episodes below it in the list are added
 
@@ -165,7 +166,7 @@ A quick way to play everything from your current position to the end of the list
 
 By default, EasyTV returns to the episode list after you finish watching. This lets you quickly pick your next show.
 
-**To disable:** Settings → Browse Mode → Appearance → **Return to EasyTV after playback** → Off
+**To disable:** Settings > Browse Mode > Appearance > **Return to EasyTV after playback** > Off
 
 When disabled, playback ends at your previous Kodi location (home screen, etc.).
 
@@ -177,7 +178,7 @@ Control which shows appear in Browse Mode.
 
 ### Using the Show Filter
 
-1. Go to **Settings → Shows → Show Filter**
+1. Go to **Settings > Shows > Show Filter**
 2. Enable **Use only selected shows**
 3. Choose your **Selection method**:
 
@@ -231,7 +232,7 @@ See [Smart Playlist Integration](Smart-Playlist-Integration) for creating filter
 
 Filter shows by typical episode length.
 
-1. Go to **Settings → Shows → Episode Duration**
+1. Go to **Settings > Shows > Episode Duration**
 2. Enable **Enable duration filter**
 3. Set **Minimum episode length** (0 = no minimum)
 4. Set **Maximum episode length** (0 = no maximum)
@@ -249,7 +250,7 @@ Filter shows by typical episode length.
 
 If you've configured [Random-Order Shows](Random-Order-Shows), you can hide them from Browse Mode.
 
-**Settings → Browse Mode → Appearance → Hide random-order shows**
+**Settings > Browse Mode > Appearance > Hide random-order shows**
 
 When enabled:
 - Random-order shows don't appear in the episode list
@@ -264,7 +265,7 @@ For large libraries or low-power devices:
 
 ### Limit Shows Displayed
 
-1. Go to **Settings → Browse Mode → Performance**
+1. Go to **Settings > Browse Mode > Performance**
 2. Enable **Limit shows displayed**
 3. Set **Maximum shows** (1-30)
 
@@ -272,7 +273,7 @@ This caps how many shows load in the list, improving responsiveness.
 
 ### Other Tips
 
-- Use **Standard** view style (lighter than Posters)
+- Use **Card List** view style (lighter than Posters)
 - Sort by **Last Watched** (faster than episode count sorts)
 - Keep your library well-maintained (remove duplicates, fix metadata)
 

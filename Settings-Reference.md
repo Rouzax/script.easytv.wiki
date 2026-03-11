@@ -39,6 +39,25 @@ EasyTV organizes settings into six categories:
 | **Play random playlist** | Starts playing a [Random Playlist](Random-Playlist-Mode) immediately |
 | **Ask me** | Shows a dialog: "Show me" (browse) or "Surprise me" (random) |
 
+### Appearance
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| **Theme** | Golden Hour / Ultraviolet / Ember / Nightfall | Golden Hour | Accent color theme for all EasyTV windows and dialogs |
+| **Set custom icon** | (button) | — | Choose an icon image for EasyTV. Replaces the addon icon in Kodi menus and notifications |
+| **Reset to default icon** | (button) | — | Restore the original EasyTV icon |
+
+**Themes:**
+
+| Theme | Accent |
+|-------|--------|
+| **Golden Hour** | Warm orange/golden tones (default) |
+| **Ultraviolet** | Purple tones |
+| **Ember** | Red tones |
+| **Nightfall** | Blue tones |
+
+**Custom icons:** Changes may require a Kodi restart to appear everywhere. Each [clone](Advanced-Features#clone-feature) can have its own icon.
+
 ---
 
 ## Shows
@@ -118,7 +137,7 @@ See [Random-Order Shows](Random-Order-Shows) for full details.
 
 | Setting | Options | Default | Description |
 |---------|---------|---------|-------------|
-| **View style** | Standard / Posters / Big Screen | Standard | Visual layout for the episode list |
+| **View style** | Card List / Posters / Big Screen / Split View | Card List | Visual layout for the episode list |
 | **Return to EasyTV after playback** | On / Off | On | Come back to episode list after watching |
 | **Hide random-order shows** | On / Off | Off | Don't show random-order shows in the list |
 
@@ -126,9 +145,10 @@ See [Random-Order Shows](Random-Order-Shows) for full details.
 
 | Style | Description |
 |-------|-------------|
-| **Standard** | Detailed list with episode info |
-| **Posters** | Visual grid with show artwork |
-| **Big Screen** | Large artwork for 10-foot viewing |
+| **Card List** | Data-dense rows with poster, show/episode info, and stats |
+| **Posters** | Visual grid with show artwork and episode details |
+| **Big Screen** | Large artwork optimized for 10-foot viewing |
+| **Split View** | Two-column layout: show list on the left, detail panel on the right |
 
 ### Sorting
 
