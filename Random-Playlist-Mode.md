@@ -280,25 +280,26 @@ This affects random playlists — only shows within your duration range are incl
 
 ## Premiere Settings
 
-Control whether premiere episodes appear.
+Control which premiere episodes appear in random playlists.
 
-### Series Premieres
+**Settings → Shows → Show Filter → Series premieres / Season premieres**
 
-**Settings → Shows → Show Filter → Include series premieres**
+Each setting has three modes:
 
-| Setting | Effect on Random Playlist |
-|---------|---------------------------|
-| **On** | S01E01 episodes from unstarted shows can appear |
-| **Off** | Only shows you've already begun are included |
+| Mode | Series premieres (S01E01) | Season premieres (SxxE01) |
+|------|--------------------------|--------------------------|
+| **Skip** | Unstarted shows excluded from playlist | New-season episodes excluded |
+| **Mix in** | Included alongside regular episodes (default) | Included alongside regular episodes (default) |
+| **Only** | Playlist restricted to premieres only | Playlist restricted to premieres only |
 
-### Season Premieres
+When either setting is **Only**, the random playlist contains only premiere episodes. The other setting controls which types:
 
-**Settings → Shows → Show Filter → Include season premieres**
-
-| Setting | Effect on Random Playlist |
-|---------|---------------------------|
-| **On** | First episode of new seasons can appear |
-| **Off** | Only mid-season episodes appear |
+| Series premieres | Season premieres | Playlist contains |
+|-----------------|-----------------|-------------------|
+| Only | Mix in | All premieres (S01E01 + season premieres) |
+| Only | Skip | S01E01 only — discover new shows |
+| Mix in | Only | All premieres (S01E01 + season premieres) |
+| Skip | Only | Season premieres only — catch up on new seasons |
 
 ---
 

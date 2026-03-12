@@ -209,25 +209,26 @@ See [Smart Playlist Integration](Smart-Playlist-Integration) for creating filter
 
 ## Episode Options
 
-### Series Premieres
+**Settings → Shows → Show Filter → Series premieres / Season premieres**
 
-**Include series premieres** controls whether S01E01 appears for shows you haven't started.
+Control which premiere episodes appear in the browse list. Each setting has three modes:
 
-| Setting | Behavior |
-|---------|----------|
-| **On** | Shows you haven't started appear with S01E01 |
-| **Off** | Only shows you've already begun watching appear |
+| Mode | Series premieres (S01E01) | Season premieres (SxxE01) |
+|------|--------------------------|--------------------------|
+| **Skip** | Hides unstarted shows | Hides new-season episodes |
+| **Mix in** | Shows appear alongside regular episodes (default) | Season premieres appear alongside regular episodes (default) |
+| **Only** | Restricts list to premieres only | Restricts list to premieres only |
 
-### Season Premieres
+When either setting is **Only**, the entire browse list shows only premiere episodes. The other setting then controls which premiere types appear:
 
-**Include season premieres** controls whether SxxE01 episodes appear.
+| Series premieres | Season premieres | What you see |
+|-----------------|-----------------|-------------|
+| Only | Mix in | All premieres (S01E01 + season premieres) |
+| Only | Skip | S01E01 only — discover completely new shows |
+| Mix in | Only | All premieres (S01E01 + season premieres) |
+| Skip | Only | Season premieres only — find new seasons of shows you've started |
 
-| Setting | Behavior |
-|---------|----------|
-| **On** | New seasons appear when you reach them |
-| **Off** | Only shows mid-season appear (you must manually start new seasons) |
-
-> **Example:** You finished Season 1 of Breaking Bad. With season premieres enabled, S02E01 appears. With it disabled, Breaking Bad disappears until you manually watch S02E01.
+> **Example:** You finished Season 1 of Breaking Bad. With season premieres set to **Mix in**, S02E01 appears in your list. Set to **Skip**, Breaking Bad disappears until you manually watch S02E01. Set to **Only**, your list shows only premiere episodes — a quick way to see what's new.
 
 ---
 

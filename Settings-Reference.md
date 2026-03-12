@@ -115,13 +115,33 @@ See [Random-Order Shows](Random-Order-Shows) for full details.
 
 | Setting | Options | Default | Description |
 |---------|---------|---------|-------------|
-| **Include series premieres** | On / Off | On | Include S01E01 episodes from shows you haven't started |
-| **Include season premieres** | On / Off | On | Include SxxE01 episodes (first episode of each season) |
+| **Series premieres** | Skip / Mix in / Only | Mix in | Controls whether S01E01 episodes from unstarted shows appear |
+| **Season premieres** | Skip / Mix in / Only | Mix in | Controls whether SxxE01 episodes (first episode of each season) appear |
 | **Include positioned specials in watch order** | On / Off | Off | Insert TVDB-positioned specials at their designated place in the episode sequence |
 
-**Series premieres:** When Off, only shows you've already begun watching appear.
+**Series premieres** — controls S01E01 from shows you haven't started:
+- **Skip:** Only shows you've already begun watching appear.
+- **Mix in:** Series premieres appear alongside regular episodes (default).
+- **Only:** Restricts the list to premiere episodes only — useful for discovering new shows to start.
 
-**Season premieres:** When Off, shows only appear when you're mid-season. Useful if you prefer to continue seasons from where you left off rather than restarting at episode 1.
+**Season premieres** — controls SxxE01 episodes (new seasons):
+- **Skip:** Shows only appear when you're mid-season. Useful if you prefer to continue from where you left off.
+- **Mix in:** Season premieres appear alongside regular episodes (default).
+- **Only:** Restricts the list to premiere episodes only.
+
+When either setting is **Only**, the entire list becomes premieres-only. The other setting then controls which premiere types appear:
+
+| Series premieres | Season premieres | Result |
+|-----------------|-----------------|--------|
+| Mix in | Mix in | All episodes (default) |
+| Skip | Mix in | No S01E01 — only shows already started |
+| Mix in | Skip | No season premieres — only mid-season shows |
+| Skip | Skip | Only mid-season episodes |
+| Only | Mix in | Premieres only: both S01E01 and season premieres |
+| Only | Skip | Premieres only: S01E01 only (no season premieres) |
+| Mix in | Only | Premieres only: both S01E01 and season premieres |
+| Skip | Only | Premieres only: season premieres only (no S01E01) |
+| Only | Only | Premieres only: both types |
 
 **Positioned specials:** Some shows have specials that TVDB marks as belonging between specific episodes (e.g., a special that should be watched between S10E55 and S10E56). When enabled, these specials appear at their designated position in the watch order. Specials without TVDB positioning data remain excluded. *(Added in v1.4.0)*
 
